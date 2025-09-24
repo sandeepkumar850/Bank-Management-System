@@ -1,0 +1,26 @@
+CREATE DATABASE bank_system;
+USE bank_system;
+
+CREATE TABLE users(
+id int auto_increment, 
+account_no varchar(20), 
+name VARCHAR(100), 
+mobile_no varchar(15),
+pin VARCHAR(10), 
+account_type VARCHAR(50), 
+amount decimal(10,2),primary key(id,account_no));
+
+CREATE TABLE transactions (
+    id int auto_increment primary key,
+    account_no VARCHAR(20),
+    type ENUM('debit', 'credit', 'pin_change', 'view', 'statement'),
+    amount DECIMAL(10,2),
+    date DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+desc users;
+select * from users;
+select * from transactions;
+commit;
+set autocommit=0;
+alter table transactions modify date datetime;
+alter table users add constraint pk primary key(id,mobile_no);
